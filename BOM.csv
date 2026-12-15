@@ -1,19 +1,24 @@
 ref,qty,waarde/beschrijving,fabrikant PN,DigiKey PN (geverifieerd),notes
-U1,1,ESP32-S3-WROOM-1-N8R8 WiFi/BLE module 8MB PSRAM,Espressif ESP32-S3-WROOM-1-N8R8,15295891,"MCU+PSRAM, 18x25.5mm, eigen kristal+antenne"
-U2,1,OV5640 5MP 1/4" DVP image sensor (kale chip, CLCC-48 7x7mm),OmniVision OV5640,884-1048-ND (DigiKey listing discontinued - kale chip bron: LCSC/AliExpress; DigiKey-fallback: Camemake CM_DVP_OV5640_UNIVERSAL 27545815),"soldeer direct op PCB op filmvlak; lens eraf bij module-fallback"
-U3,1,LDO 3.3V 600mA SOT-23-5 (MCU/SD rail),Diodes AP2112K-3.3TRG1,AP2112 familie 274251,VBAT->3V3
-U4,1,LDO 2.8V 600mA SOT-23-5 (sensor AVDD),Diodes AP2112K-2.8TRG1,AP2112 familie 274251,
-U5,1,LDO 1.8V 600mA SOT-23-5 (sensor DOVDD),Diodes AP2112K-1.8TRG1,4470745 / 4505256,
-U6,1,LDO 1.2V 600mA SOT-23-5 (sensor DVDD core),Diodes AP2112K-1.2TRG1,4570636,
-U7,1,LiPo lader 4.2V SOT-23-5,Microchip MCP73831T-2ACI/OT,964301,PROG=2.2k -> 500mA
-Y1,1,24 MHz kristal 3.2x2.5 CL 18pF (sensor XCLK),Abracon ABM8-24.000MHZ-B2-T,535-9138-1-ND,
-C1,C2,2,27 pF C0G 0402 50V (kristal load),Murata GRM1555C1H270JA01D,zoek op DigiKey,
-J1,1,microSD push-push SMD connector,Molex 5033981892,WM11190CT-ND (5230912),foto-opslag
-J2,1,JST-PH 2-pin (LiPo 3.7V),"JST B2B-PH-K-S",zoek op DigiKey,502030/402035 LiPo met protectie (niet bij DigiKey)
-J3,1,micro-USB of USB-C 5V (laden),"any",zoek op DigiKey,
-SW1,1,tactile switch (sluiter),Omron B3U-1000P,zoek op DigiKey,naar GPIO SHUTTER
-D1,1,LED 0603 + series R,"any 0603 LED",zoek op DigiKey,status
-R1,1,2.2k 0402 1% (PROG),"Yageo RC0402FR-072K2L",zoek op DigiKey,
-R2,1,1k 0402 1% (LED),"Yageo RC0402FR-071KL",zoek op DigiKey,
-C10-C15,6,100 nF 0402 16V X7R,Murata GRM155R71C104KA88J,490-6328-1-ND,decoupling
-C16-C19,4,10 uF 0402 6.3V X5R,Murata GRM155R60J106ME15D,5877401,bulk per rail
+"=== v4 board: AR0822 + ESP32-P4 + ESP32-C6 (WiFi) ===",,,,
+U1,1,onsemi AR0822 RGB 8MP 1/1.8" MIPI CSI-2 PBGA75 14x9.5mm,AR0822NPSC10SMTA0-DR,20500096,"COLOR variant (NPSM=mono). crop 2.4x vs 110-film; LET OP: ESP32-P4 ISP cap 1920x1080"
+U2,1,ESP32-P4NRW16X SoC QFN104 10x10mm, 16MB PSRAM in package, MIPI CSI + DVP,Espressif ESP32-P4NRW16X,ESP32-P4 familie 737906,"bare SoC; flash extern; ref DigiKey ESP32-P4-FUNCTION-EV-BOARD 26763155"
+U3,1,ESP32-C6-WROOM-1-N8 WiFi6/BLE module (companion radio),Espressif ESP32-C6-WROOM-1-N8,17728866,"P4 <-> C6 via UART/SDIO; C6 doet WiFi naar gsm"
+U4,1,QSPI flash 16MB (P4 extern),Winbond W25Q128JVSSIQ,zoek op DigiKey,
+Y1,1,24 MHz kristal (AR0822 XCLK) CL 18pF,Abracon ABM8-24.000MHZ-B2-T,535-9138-1-ND,
+Y2,1,40 MHz kristal (ESP32-P4) CL 9pF,Epson TSX-3225-40-0000MF10Z-AC3,1802868,
+U5,1,LDO 3.3V 600mA SOT-23-5,Diodes AP2112K-3.3TRG1,AP2112 familie 274251,
+U6,1,LDO 2.8V 600mA (AR0822 AVDD),Diodes AP2112K-2.8TRG1,AP2112 familie 274251,
+U7,1,LDO 1.8V 600mA (AR0822 DOVDD/VDD_IO),Diodes AP2112K-1.8TRG1,4470745 / 4505256,
+U8,1,LDO ADJ -> 1.05V (AR0822 DVDD/VDD_MIPI),Diodes AP2112K-ADJTRG1,AP2112 familie 274251,"R1=3.16k/R2=10k"
+U9,1,LiPo lader 4.2V,Microchip MCP73831T-2ACI/OT,964301,PROG=2.2k
+J1,1,microSD connector,Molex 5033981892,WM11190CT-ND (5230912),backup opslag
+J2,1,JST-PH 2-pin LiPo,"JST B2B-PH-K-S",zoek op DigiKey,502030 LiPo (niet DigiKey)
+SW1,1,tactile sluiterknop,Omron B3U-1000P,zoek op DigiKey,
+D1,1,LED 0603,"any",zoek op DigiKey,
+R1,1,2.2k 0402 (PROG),"any",zoek op DigiKey,
+R2,1,1k 0402 (LED),"any",zoek op DigiKey,
+C1-C6,6,100 nF 0402 16V X7R,Murata GRM155R71C104KA88J,490-6328-1-ND,
+C7-C10,4,10 uF 0402 6.3V X5R,Murata GRM155R60J106ME15D,5877401,
+"=== v3 board (fallback): OV5640 + ESP32-S3-WROOM ===",,,,
+U1,1,ESP32-S3-WROOM-1-N8R8,Espressif ESP32-S3-WROOM-1-N8R8,15295891,
+U2,1,OV5640 5MP 1/4" DVP chip COB 6x5.8mm,OmniVision OV5640,884-1048-ND (discontinued; bron LCSC/AliExpress),"crop 4.7x; package 5985x5835um zie datasheet"

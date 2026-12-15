@@ -1,24 +1,19 @@
-# 110 Digital Back v3 — single DIY PCB
+# 110 Digital Back
 
-Universele digitale back voor 110-filmcamera's als **één custom PCB (22 × 42 mm, 0,8 mm)**
-die in een 3D-geprinte 110-cartridge-adapter past. De **kale OV5640-sensor** wordt direct op
-de PCB gesoldeerd en staat op het filmvlak; de **ESP32-S3-WROOM-1-N8R8** (WiFi + 8 MB PSRAM)
-regelt alles: foto's via sluiterknop naar microSD.
+Digitale back voor 110-filmcamera's als custom PCB in een 3D-geprinte cartridge-adapter.
 
-## Waarom deze architectuur
-- MIPI-sensoren (AR0822/IMX477) hebben een Linux-board nodig (Pi Zero 2 W = te groot) → daarom
-  DVP-parallel sensor OV5640 + ESP32-S3, alles op één klein board.
-- Cropfactor OV5640 t.o.v. 110-film (13×17 mm): **≈ 4,7×**, 5 MP.
+## Varianten
+- **v4 (board-v4.*, 22×44 mm)**: AR0822 MIPI-sensor + ESP32-P4 (MIPI CSI-2) + ESP32-C6 (WiFi naar gsm).
+  Crop 2,4× op papier, MAAR ESP32-P4 ISP cap = 1920×1080 → effectief ≈4,8× (zie design/board-v4.md).
+- **v3 (board.*, 22×42 mm)**: OV5640 DVP + ESP32-S3-WROOM — 5 MP, crop 4,7×, simpelste software.
+- **Optie C (fallback voor volle 8 MP / 2,4×)**: AR0822 + Pi Zero 2 W als externe wireless box.
 
 ## Bestanden
-- `kicad/110-digital-back.kicad_pro` — KiCad 8/9 project
-- `kicad/board.kicad_sch` — schema (OV5640 + ESP32-S3-WROOM + 4 LDO's + lader + SD + knop)
-- `kicad/board.kicad_pcb` — PCB 22×42 mm: sensor bovenaan (filmvlak), module midden, power onder
-- `BOM.csv` — alle parts met DigiKey artikelnummers (geverifieerd)
-- `design/board.md` — layout, rails, GPIO-mapping, software
+- `kicad/` — KiCad 8/9 project (v3 + v4 boards)
+- `BOM.csv` — DigiKey-geverifyerde parts per variant
+- `design/board.md`, `design/board-v4.md` — layout, rails, software, GPIO
 
 ## Open punten
-- OV5640 kale chip is bij DigiKey discontinued; bron via LCSC/AliExpress, óf DigiKey-fallback
-  Camemake CM_DVP_OV5640_UNIVERSAL (27545815, lens eraf schroeven)
-- CLCC-48 reflow-solderen; IR-cut filter lijmen; antenne-zone vrijhouden
-- Routing in KiCad afmaken (DRC draaien) vóór bestellen
+- AR0822 driver op ESP32-P4 checken (esp_cam_sensor registry); anders optie C
+- AR0822 PBGA75 reflow; ball-map uit onsemi datasheet
+- ESP32-P4 bare SoC + extern flash; C6 antenne-zone vrijhouden

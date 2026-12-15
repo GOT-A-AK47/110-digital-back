@@ -19,7 +19,12 @@
   },
   "boards": [
     {
-      "name": "board (v3 single-board)",
+      "name": "board-v4 (AR0822 + ESP32-P4 + C6)",
+      "path": "board-v4.kicad_sch",
+      "board": "board-v4.kicad_pcb"
+    },
+    {
+      "name": "board (v3, OV5640 + ESP32-S3)",
       "path": "board.kicad_sch",
       "board": "board.kicad_pcb"
     }
