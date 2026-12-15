@@ -1,24 +1,19 @@
 ref,qty,waarde/beschrijving,fabrikant PN,DigiKey PN (geverifieerd),notes
-U1,1,onsemi AR0822 RGB 8MP 1/1.8" PBGA75 14x9.5mm,AR0822NPSC10SMTA0-DR,20500096,"COLOR variant! NPSM = mono. In stock 1080"
-Y1,1,24 MHz kristal 3.2x2.5mm CL 18pF 50R,Abracon ABM8-24.000MHZ-B2-T,535-9138-1-ND,EXTCLK voor AR0822
-C1,C2,2,27 pF C0G 0402 50V (load caps, CL 18pF),"Murata GRM1555C1H270JA01D","zoek op DigiKey: GRM1555C1H270JA01D",Cstray ~3pF -> 2x27pF geeft ~16.5pF
-U2,1,LDO 2.8V 600mA SOT-23-5 (AVDD),Diodes AP2112K-2.8TRG1,4470745-familie (AP2112 base 274251),"AVDD=2.8V"
-U3,1,LDO 1.8V 600mA SOT-23-5 (VDD_IO),Diodes AP2112K-1.8TRG1,4470745 / AP2112K-1.8TRG1DICT-ND 4505256,VDD_IO=1.8V
-U4,1,LDO adjustable 600mA SOT-23-5 -> 1.05V (DVDD + MIPI),Diodes AP2112K-ADJTRG1,AP2112 base 274251,"Vref 0.8V; R1=3.16k top, R2=10.0k bottom -> 1.053V"
-R1,1,3.16k 0402 1%,"any (Yageo RC0402FR-073K16L)","zoek op DigiKey",ADJ top
-R2,1,10.0k 0402 1%,"any (Yageo RC0402FR-0710KL)","zoek op DigiKey",ADJ bottom
-J1,1,Molex 22-pins 0.5mm pitch FPC connector (MIPI CSI-2),Molex 0525592253,WM1229CT-ND,"zelfde connector als op Pi Zero 2 W"
-C3-C10,8,100 nF 0402 16V X7R,Murata GRM155R71C104KA88J,490-6328-1-ND,decoupling per rail/pin
-C11-C14,4,10 uF 0402 6.3V X5R,Murata GRM155R60J106ME15D,5877401,bulk per rail
-C15,C16,2,1 uF 0402 6.3V X5R,Murata GRM155R60J105KE19D,zoek op DigiKey,LDO output/input
-C17,1,1 uF 0402 6.3V X5R,Murata GRM155R60J105KE19D,zoek op DigiKey,crystal area
-"--- Carrier board ---",,,,
-U10,1,Raspberry Pi Zero 2 W,Raspberry Pi SC0510,15298147,MIPI CSI-2 22-pins host
-U11,1,LiPo lader 4.2V SOT-23-5,Microchip MCP73831T-2ACI/OT,964301,PROG pin -> 2k2 voor 500mA
-U12,1,Boost 3.7V->5V WSON-6 (adjustable),TI TPS61099DRVR,13283327,"Rfb voor 5.0V; inductor 1uH 1.5A 0402 (Murata LQM15...)"
-L1,1,1 uH 1.5A 0402 inductor,"Murata LQM15PN1R0MG0","zoek op DigiKey",boost
-J10,1,micro-USB of JST-PH 2-pins (laden),"any",zoek op DigiKey,5V in voor lader
-J11,1,JST-PH 2-pins (LiPo),"any",zoek op DigiKey,3.7V LiPo 502030/402035 met protectie
-SW1,1,tactile switch 6x6mm of 0402,"Omron B3U-1000P","zoek op DigiKey",sluiterknop naar GPIO
-D1,1,LED 0402 + 1k weerstand,"any","zoek op DigiKey",status
-C20-C25,6,100 nF / 10 uF 0402,"zie boven","zie boven",carrier decoupling
+U1,1,ESP32-S3-WROOM-1-N8R8 WiFi/BLE module 8MB PSRAM,Espressif ESP32-S3-WROOM-1-N8R8,15295891,"MCU+PSRAM, 18x25.5mm, eigen kristal+antenne"
+U2,1,OV5640 5MP 1/4" DVP image sensor (kale chip, CLCC-48 7x7mm),OmniVision OV5640,884-1048-ND (DigiKey listing discontinued - kale chip bron: LCSC/AliExpress; DigiKey-fallback: Camemake CM_DVP_OV5640_UNIVERSAL 27545815),"soldeer direct op PCB op filmvlak; lens eraf bij module-fallback"
+U3,1,LDO 3.3V 600mA SOT-23-5 (MCU/SD rail),Diodes AP2112K-3.3TRG1,AP2112 familie 274251,VBAT->3V3
+U4,1,LDO 2.8V 600mA SOT-23-5 (sensor AVDD),Diodes AP2112K-2.8TRG1,AP2112 familie 274251,
+U5,1,LDO 1.8V 600mA SOT-23-5 (sensor DOVDD),Diodes AP2112K-1.8TRG1,4470745 / 4505256,
+U6,1,LDO 1.2V 600mA SOT-23-5 (sensor DVDD core),Diodes AP2112K-1.2TRG1,4570636,
+U7,1,LiPo lader 4.2V SOT-23-5,Microchip MCP73831T-2ACI/OT,964301,PROG=2.2k -> 500mA
+Y1,1,24 MHz kristal 3.2x2.5 CL 18pF (sensor XCLK),Abracon ABM8-24.000MHZ-B2-T,535-9138-1-ND,
+C1,C2,2,27 pF C0G 0402 50V (kristal load),Murata GRM1555C1H270JA01D,zoek op DigiKey,
+J1,1,microSD push-push SMD connector,Molex 5033981892,WM11190CT-ND (5230912),foto-opslag
+J2,1,JST-PH 2-pin (LiPo 3.7V),"JST B2B-PH-K-S",zoek op DigiKey,502030/402035 LiPo met protectie (niet bij DigiKey)
+J3,1,micro-USB of USB-C 5V (laden),"any",zoek op DigiKey,
+SW1,1,tactile switch (sluiter),Omron B3U-1000P,zoek op DigiKey,naar GPIO SHUTTER
+D1,1,LED 0603 + series R,"any 0603 LED",zoek op DigiKey,status
+R1,1,2.2k 0402 1% (PROG),"Yageo RC0402FR-072K2L",zoek op DigiKey,
+R2,1,1k 0402 1% (LED),"Yageo RC0402FR-071KL",zoek op DigiKey,
+C10-C15,6,100 nF 0402 16V X7R,Murata GRM155R71C104KA88J,490-6328-1-ND,decoupling
+C16-C19,4,10 uF 0402 6.3V X5R,Murata GRM155R60J106ME15D,5877401,bulk per rail

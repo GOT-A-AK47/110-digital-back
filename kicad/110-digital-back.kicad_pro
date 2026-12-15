@@ -4,30 +4,74 @@
       "defaults": {
         "board_outline_line_width": 0.1,
         "copper_line_width": 0.2,
-        "other_line_width": 0.15,
-        "silk_line_width": 0.15,
-        "track_widths": [0.25],
-        "via_dimensions": [{"diameter": 0.6, "drill": 0.3}]
+        "track_widths": [
+          0.25
+        ],
+        "via_dimensions": [
+          {
+            "diameter": 0.6,
+            "drill": 0.3
+          }
+        ]
       },
       "rule_severities": {}
     }
   },
-  "boards": [{"name": "sensor-head", "path": "sensor-head.kicad_sch", "board": "sensor-head.kicad_pcb"}],
-  "cvpcb": {"equivalence_files": []},
-  "erc": {"erc_exclusions": []},
-  "libraries": {"pinned_footprint_lib_ids": [], "pinned_symbol_lib_ids": []},
-  "meta": {"filename": "110-digital-back.kicad_pro", "version": 3},
+  "boards": [
+    {
+      "name": "board (v3 single-board)",
+      "path": "board.kicad_sch",
+      "board": "board.kicad_pcb"
+    }
+  ],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "erc": {
+    "erc_exclusions": []
+  },
+  "libraries": {
+    "pinned_footprint_lib_ids": [],
+    "pinned_symbol_lib_ids": []
+  },
+  "meta": {
+    "filename": "110-digital-back.kicad_pro",
+    "version": 4
+  },
   "net_settings": {
-    "classes": [{"bus_width": 12, "clearance": 0.2, "diff_pair_gap": 0.25, "diff_pair_width": 0.2, "microvia_diameter": 0.3, "microvia_drill": 0.1, "name": "Default", "priority": 0, "track_width": 0.25, "via_diameter": 0.6, "via_drill": 0.3, "wire_width": 0.15, "label_size": 1.27}],
-    "meta": {"version": 0}
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "name": "Default",
+        "priority": 0,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 0.15,
+        "label_size": 1.27
+      }
+    ],
+    "meta": {
+      "version": 0
+    }
   },
   "pcbnew": {
-    "last_paths": {"gencad": "", "idf": "", "ipc2581": "", "bom": ""}
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "ipc2581": "",
+      "bom": ""
+    }
   },
   "schematic": {
     "bom_formats": [],
     "bom_presets": [],
-    "drawing": {"default_line_thickness": 0.1524, "default_text_size": 1.27, "field_names": []},
+    "drawing": {
+      "default_line_thickness": 0.1524,
+      "default_text_size": 1.27,
+      "field_names": []
+    },
     "legacy_lib_dir": "",
     "legacy_lib_list": [],
     "net_format_name": "",
