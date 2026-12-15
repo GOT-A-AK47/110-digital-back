@@ -19,6 +19,11 @@
   },
   "boards": [
     {
+      "name": "board-v6 (transport STM32N657X0, overspecced)",
+      "path": "board-v6.kicad_sch",
+      "board": "board-v6.kicad_pcb"
+    },
+    {
       "name": "board-v5 (transport: AR0822+ESP32-P4+USB-C)",
       "path": "board-v5.kicad_sch",
       "board": "board-v5.kicad_pcb"
@@ -46,7 +51,7 @@
   },
   "meta": {
     "filename": "110-digital-back.kicad_pro",
-    "version": 5
+    "version": 6
   },
   "net_settings": {
     "classes": [
