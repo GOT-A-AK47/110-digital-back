@@ -19,6 +19,9 @@ jobs:
       - run: sudo apt-get install -y ngspice poppler-utils
       - uses: aklofas/kicad-happy@v3
         id: analysis
+        with:
+          schematic: kicad/board-v6.kicad_sch
+          pcb: kicad/board-v6.kicad_pcb
       - uses: thollander/actions-comment-pull-request@v3
         if: github.event_name == 'pull_request'
         with:
