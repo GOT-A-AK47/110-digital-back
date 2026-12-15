@@ -29,3 +29,5 @@ Topvariant: **STM32N657X0H3Q** (i.p.v. ESP32-P4).
 - N6 heeft géén WiFi — dat doet de externe processor (of voeg ESP32-C6 toe als je in-camera WiFi wilt)
 
 - U1 AR0822 footprint now uses the REAL mPBGA75 ball map from the onsemi datasheet (Fig.5/Table 4): 12 cols x 8 rows, pads named by ball id (EXTCLK=G6, RESET_N=H6, SCL=C11, SDA=C12, CLKP=B5, CLKN=A5, DATA0=B7/A7, DATA1=B6/A6, ...), 58 pads netted. Schematic symbol pins = ball ids (stacked power pins). Pitch assumed 1.0mm - verify against package drawing before fab.
+
+- U2 STM32N657X0H3Q footprint = real VFBGA264 B0GH: 14x14x1mm, 0.8mm pitch, 17 cols x 16 rows, 264 balls (8 depop), pads named by ball id; symbol pins = ball ids. Ball ASSIGNMENT of our signals is provisional (edge balls) - verify vs ST datasheet Fig.12/13 ballout before fab. AR0822 ball map is exact (datasheet Fig.5/Table 4), pitch 1.00mm confirmed (PBGA-75 14.00x9.50x1.55, 1.00P).
