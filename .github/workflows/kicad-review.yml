@@ -2,9 +2,9 @@ name: KiCad Design Review
 
 on:
   push:
-    paths: ['**/*.kicad_sch', '**/*.kicad_pcb', '**/*.kicad_pro']
+    paths: ['**/*.kicad_sch', '**/*.kicad_pcb', '**/*.kicad_pro', '.github/workflows/kicad-review.yml']
   pull_request:
-    paths: ['**/*.kicad_sch', '**/*.kicad_pcb', '**/*.kicad_pro']
+    paths: ['**/*.kicad_sch', '**/*.kicad_pcb', '**/*.kicad_pro', '.github/workflows/kicad-review.yml']
 
 permissions:
   contents: read
